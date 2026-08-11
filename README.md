@@ -12,7 +12,7 @@ recevoir des messages de contact, et encaisser des paiements en ligne (Stripe et
 | Front-end | HTML5 (via EJS), CSS3, JavaScript (vanilla), Bootstrap 5 |
 | Back-end | Node.js, Express.js |
 | Base de données | MySQL |
-| Paiement | Stripe API et PayPal API |
+| Paiement | Stripe API |
 | Graphiques (bonus) | Chart.js |
 
 ## Structure du projet
@@ -86,7 +86,14 @@ donc un seul service à déployer.
 3. Configurer les webhooks Stripe pour pointer vers `https://votre-domaine/api/paiements/stripe/webhook`.
 
 ## Équipe
-Projet réalisé en équipe de 3 personnes — voir les contributeurs sur GitHub.
+## Équipe
+| Nom | Rôle |
+|---|---|
+| ALCIME Lorvenski | Chef de projet, développement full-stack |
+| SAINTILMOND Frantz |conceeption diagramme |
+| ADOLPHE LEED | Conception base de donnes |
+
+Université d'État d'Haïti — Campus Henry Christophe de Limonade, Faculté des Sciences et de Génie.
 
 ## Licence
 Projet académique — Université d'État d'Haïti.

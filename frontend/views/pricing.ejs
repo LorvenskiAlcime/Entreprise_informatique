@@ -162,7 +162,10 @@ function passerCommande() {
   window.location.href = '/pay-now';
 }
 
-chargerServices();
+// Si on arrive depuis un lien "Voir les tarifs" (Home), applique le filtre de catégorie automatiquement
+const parametres = new URLSearchParams(window.location.search);
+const categorieDepuisUrl = parametres.get('categorie');
+chargerServices(categorieDepuisUrl || '');
 </script>
 </body>
 </html>
