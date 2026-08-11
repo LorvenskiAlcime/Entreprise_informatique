@@ -72,9 +72,13 @@
                 <label class="form-label">Téléphone</label>
                 <input type="tel" class="form-control" id="ins-telephone">
               </div>
-              <div class="col-md-6">
+             <div class="col-md-6">
                 <label class="form-label">Mot de passe *</label>
                 <input type="password" class="form-control" id="ins-mdp" required minlength="6">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Confirmer le mot de passe *</label>
+                <input type="password" class="form-control" id="ins-mdp-confirmation" required minlength="6">
               </div>
               <div class="col-md-6">
                 <label class="form-label">Entreprise</label>
@@ -144,9 +148,16 @@ document.getElementById('form-connexion').addEventListener('submit', async (e) =
     afficherAlerte(err.message);
   }
 });
-
 document.getElementById('form-inscription').addEventListener('submit', async (e) => {
   e.preventDefault();
+
+  const mdp = document.getElementById('ins-mdp').value;
+  const confirmation = document.getElementById('ins-mdp-confirmation').value;
+  if (mdp !== confirmation) {
+    afficherAlerte('Les mots de passe ne correspondent pas.');
+    return;
+  }
+
   try {
     const data = await api.post('/auth/inscription', {
       nom: document.getElementById('ins-nom').value,

@@ -38,11 +38,11 @@
   <div class="container">
     <div class="row g-4 text-center">
       <div class="col-6 col-md-3">
-        <div class="chiffre-cle">120+</div>
+        <div class="chiffre-cle" data-compte="120" data-suffixe="+">0</div>
         <p class="texte-secondaire small mb-0">Projets livrés</p>
       </div>
       <div class="col-6 col-md-3">
-        <div class="chiffre-cle">98%</div>
+        <div class="chiffre-cle" data-compte="98" data-suffixe="%">0</div>
         <p class="texte-secondaire small mb-0">Clients satisfaits</p>
       </div>
       <div class="col-6 col-md-3">
@@ -50,7 +50,7 @@
         <p class="texte-secondaire small mb-0">Support technique</p>
       </div>
       <div class="col-6 col-md-3">
-        <div class="chiffre-cle">8+</div>
+        <div class="chiffre-cle" data-compte="8" data-suffixe="+">0</div>
         <p class="texte-secondaire small mb-0">Années d'expérience</p>
       </div>
     </div>
@@ -181,6 +181,33 @@ async function chargerTemoignages() {
   }
 }
 chargerTemoignages();
+// ---------- Animation des chiffres clés (compteur + apparition) ----------
+function animerCompteur(element, cible, suffixe, duree = 1500) {
+  const debut = performance.now();
+  function etape(temps) {
+    const progression = Math.min((temps - debut) / duree, 1);
+    const valeur = Math.floor(progression * cible);
+    element.textContent = valeur + suffixe;
+    if (progression < 1) requestAnimationFrame(etape);
+    else element.textContent = cible + suffixe;
+  }
+  requestAnimationFrame(etape);
+}
+
+const observateurChiffres = new IntersectionObserver((entrees) => {
+  entrees.forEach((entree, index) => {
+    if (entree.isIntersecting) {
+      const el = entree.target;
+      el.style.transitionDelay = (index * 0.12) + 's';
+      el.classList.add('chiffre-visible');
+      const cible = el.dataset.compte;
+      if (cible) animerCompteur(el, parseInt(cible), el.dataset.suffixe || '');
+      observateurChiffres.unobserve(el);
+    }
+  });
+}, { threshold: 0.4 });
+
+document.querySelectorAll('.chiffre-cle').forEach(el => observateurChiffres.observe(el));
 </script>
 </body>
 </html>

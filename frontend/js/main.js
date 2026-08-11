@@ -42,7 +42,7 @@ function construireFooter() {
       <div class="row g-4">
         <div class="col-md-4">
           <h5 class="d-flex align-items-center gap-2"><i class="bi bi-code-slash" style="color:var(--violet)"></i> TechSolutions</h5>
-          <p class="mb-0" style="color:rgba(255,255,255,0.65)">Votre partenaire de confiance en solutions informatiques : développement, bases de données et sécurité.</p>
+          <p class="mb-0" style="color:rgba(255,255,255,0.65)">Votre partenaire de confiance en solutions informatiques.</p>
         </div>
         <div class="col-md-4">
           <h6>Liens rapides</h6>
@@ -55,7 +55,7 @@ function construireFooter() {
         <div class="col-md-4">
           <h6>Contact</h6>
           <p class="mb-1"><i class="bi bi-envelope"></i> contact@techsolutions.com</p>
-          <p><i class="bi bi-telephone"></i> +509 0000-0000</p>
+          <p><i class="bi bi-telephone"></i> +509 3316-3141</p>
         </div>
       </div>
       <hr style="border-color:rgba(255,255,255,0.15)">

@@ -225,7 +225,6 @@ footer a:hover { color: var(--violet) !important; }
   border: 1px solid var(--bordure);
   border-radius: 18px;
 }
-
 .chiffre-cle {
   font-size: 2.4rem;
   font-weight: 800;
@@ -233,6 +232,13 @@ footer a:hover { color: var(--violet) !important; }
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  opacity: 0;
+  transform: translateY(18px) scale(0.85);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.chiffre-cle.chiffre-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 /* Bouton flottant style "bulle" (aide / retour en haut) */

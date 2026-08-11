@@ -24,9 +24,11 @@ async function envoyerEmail({ to, subject, html }) {
       console.log(`[Email non envoyé - SMTP non configuré] Destinataire: ${to} | Sujet: ${subject}`);
       return;
     }
-    await t.sendMail({ from: `"TechSolutions" <${process.env.SMTP_USER}>`, to, subject, html });
+    const info = await t.sendMail({ from: `"TechSolutions" <${process.env.SMTP_USER}>`, to, subject, html });
+    console.log(`[Email envoyé avec succès] Destinataire: ${to} | Sujet: ${subject} | ID: ${info.messageId}`);
   } catch (err) {
-    console.error('Erreur envoi email :', err.message);
+    console.error('[ERREUR ENVOI EMAIL]', err.message);
+    console.error('Détail complet :', err);
   }
 }
 
