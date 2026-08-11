@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechSolutions - Administration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="navbar-container"></div>
+
+<!-- Zone de notifications en temps réel -->
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1100">
+  <div id="toast-notification" class="toast align-items-center border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="toast-message"></div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<section class="hero-glow py-4">
+  <div class="container contenu-hero">
+    <span class="etiquette" style="color:#c9b6ff">Administration</span>
+    <h1 class="display-6 mb-0">Tableau de bord</h1>
+  </div>
+</section>
+
+<section class="py-5" style="padding-top:6.5rem">
+  <div class="container-fluid px-md-5">
+
+    <!-- Statistiques -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-3 col-6">
+        <div class="carte p-3 text-center"><i class="bi bi-people fs-2" style="color:var(--violet)"></i>
+          <h3 id="stat-clients">-</h3><p class="texte-secondaire small mb-0">Clients</p></div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="carte p-3 text-center"><i class="bi bi-cart fs-2" style="color:var(--violet)"></i>
+          <h3 id="stat-commandes">-</h3><p class="texte-secondaire small mb-0">Commandes</p></div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="carte p-3 text-center"><i class="bi bi-cash-stack fs-2" style="color:var(--violet)"></i>
+          <h3 id="stat-revenus">-</h3><p class="texte-secondaire small mb-0">Revenus</p></div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="carte p-3 text-center"><i class="bi bi-envelope fs-2" style="color:var(--violet)"></i>
+          <h3 id="stat-messages">-</h3><p class="texte-secondaire small mb-0">Messages non lus</p></div>
+      </div>
+    </div>
+
+    <!-- Graphiques -->
+    <div class="row g-3 mb-4">
+      <div class="col-lg-8"><div class="carte p-3"><canvas id="graphique-revenus" height="90"></canvas></div></div>
+      <div class="col-lg-4"><div class="carte p-3"><canvas id="graphique-services" height="90"></canvas></div></div>
+    </div>
+
+    <ul class="nav nav-tabs mb-4">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#onglet-services">Services</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#onglet-clients">Clients</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#onglet-utilisateurs">Utilisateurs</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#onglet-commandes">Commandes</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#onglet-paiements">Paiements</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#onglet-transactions">Transactions</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#onglet-messages">Messages (contact)</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#onglet-messagerie">Messagerie clients</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#onglet-avis">Avis clients</button></li>
+    </ul>
+
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="onglet-services">
+        <button class="btn btn-primaire mb-3" onclick="ouvrirModalService()"><i class="bi bi-plus-lg"></i> Ajouter un service</button>
+        <div class="table-responsive"><table class="table align-middle">
+          <thead><tr><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Statut</th><th></th></tr></thead>
+          <tbody id="corps-services"></tbody>
+        </table></div>
+      </div>
+      <div class="tab-pane fade" id="onglet-clients">
+        <div class="table-responsive"><table class="table align-middle">
+          <thead><tr><th>Nom</th><th>Email</th><th>Entreprise</th><th>Statut</th></tr></thead>
+          <tbody id="corps-clients"></tbody>
+        </table></div>
+      </div>
+      <div class="tab-pane fade" id="onglet-utilisateurs">
+        <p class="texte-secondaire small">Gérez l'accès de tous les comptes (clients et administrateurs) : activer, désactiver ou suspendre.</p>
+        <div class="table-responsive"><table class="table align-middle">
+          <thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Inscrit le</th><th>Statut</th><th>Action</th></tr></thead>
+          <tbody id="corps-utilisateurs"></tbody>
+        </table></div>
+      </div>
+      <div class="tab-pane fade" id="onglet-commandes">
+        <div class="table-responsive"><table class="table align-middle">
+          <thead><tr><th>#</th><th>Client</th><th>Date</th><th>Montant</th><th>Statut</th></tr></thead>
+          <tbody id="corps-commandes"></tbody>
+        </table></div>
+      </div>
+      <div class="tab-pane fade" id="onglet-paiements">
+        <div class="table-responsive"><table class="table align-middle">
+          <thead><tr><th>Client</th><th>Montant</th><th>Mode</th><th>Statut</th><th>Date</th></tr></thead>
+          <tbody id="corps-paiements"></tbody>
+        </table></div>
+      </div>
+      <div class="tab-pane fade" id="onglet-transactions">
+        <p class="texte-secondaire small">Détail technique de chaque tentative de paiement (utile en cas d'échec).</p>
+        <div class="table-responsive"><table class="table align-middle">
+          <thead><tr><th>Client</th><th>Commande</th><th>Prestataire</th><th>Montant</th><th>Statut</th><th>Date</th><th>Erreur</th></tr></thead>
+          <tbody id="corps-transactions"></tbody>
+        </table></div>
+      </div>
+      <div class="tab-pane fade" id="onglet-messages">
+        <div id="conteneur-messages" class="row g-3"></div>
+      </div>
+      <div class="tab-pane fade" id="onglet-messagerie">
+        <div id="conteneur-messagerie" class="row g-3"></div>
+      </div>
+      <div class="tab-pane fade" id="onglet-avis">
+        <div id="conteneur-avis" class="row g-3"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal ajout/édition service -->
+<div class="modal fade" id="modalService" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Service</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <form id="form-service">
+        <div class="modal-body">
+          <input type="hidden" id="s-id">
+          <div class="mb-3"><label class="form-label">Nom</label><input class="form-control" id="s-nom" required></div>
+          <div class="mb-3"><label class="form-label">Description</label><textarea class="form-control" id="s-description"></textarea></div>
+          <div class="row g-2">
+            <div class="col-6"><label class="form-label">Prix ($)</label><input type="number" step="0.01" class="form-control" id="s-prix" required></div>
+            <div class="col-6"><label class="form-label">Catégorie</label><input class="form-control" id="s-categorie"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primaire">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="footer-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/main.js"></script>
+<script>
+injecterCommun();
+if (!estConnecte() || !estAdmin()) window.location.href = '/signin';
+
+const statutsBadge = { en_attente: 'warning', payee: 'success', annulee: 'danger', reussi: 'success', echoue: 'danger', actif: 'success', inactif: 'secondary', suspendu: 'danger' };
+
+async function chargerStatistiques() {
+  const s = await api.get('/admin/statistiques');
+  document.getElementById('stat-clients').textContent = s.total_clients;
+  document.getElementById('stat-commandes').textContent = s.total_commandes;
+  document.getElementById('stat-revenus').textContent = parseFloat(s.total_revenus).toFixed(2) + ' $';
+  document.getElementById('stat-messages').textContent = s.messages_non_lus;
+
+  new Chart(document.getElementById('graphique-revenus'), {
+    type: 'line',
+    data: {
+      labels: s.revenusParMois.map(r => r.mois),
+      datasets: [{ label: 'Revenus ($)', data: s.revenusParMois.map(r => r.total), borderColor: '#7c5cff', backgroundColor: 'rgba(124,92,255,0.15)', fill: true, tension: 0.3 }]
+    },
+    options: { responsive: true, plugins: { title: { display: true, text: 'Revenus par mois' } } }
+  });
+
+  new Chart(document.getElementById('graphique-services'), {
+    type: 'doughnut',
+    data: {
+      labels: s.servicesPopulaires.map(x => x.nom_service),
+      datasets: [{ data: s.servicesPopulaires.map(x => x.nb_commandes), backgroundColor: ['#7c5cff','#4f7dff','#ff5cb3','#21d4c4','#61638a'] }]
+    },
+    options: { responsive: true, plugins: { title: { display: true, text: 'Services les plus populaires' } } }
+  });
+}
+
+async function chargerServices() {
+  const services = await api.get('/services/tous');
+  document.getElementById('corps-services').innerHTML = services.map(s => `
+    <tr>
+      <td>${s.nom_service}</td><td>${s.categorie || '-'}</td><td>${parseFloat(s.prix).toFixed(2)} $</td>
+      <td><span class="badge bg-${statutsBadge[s.statut]}">${s.statut}</span></td>
+      <td>
+        <button class="btn btn-sm btn-outline-primary" onclick='ouvrirModalService(${JSON.stringify(s)})'><i class="bi bi-pencil"></i></button>
+        <button class="btn btn-sm btn-outline-danger" onclick="supprimerService(${s.id_service})"><i class="bi bi-trash"></i></button>
+      </td>
+    </tr>`).join('');
+}
+
+function ouvrirModalService(s = null) {
+  document.getElementById('s-id').value = s ? s.id_service : '';
+  document.getElementById('s-nom').value = s ? s.nom_service : '';
+  document.getElementById('s-description').value = s ? (s.description || '') : '';
+  document.getElementById('s-prix').value = s ? s.prix : '';
+  document.getElementById('s-categorie').value = s ? (s.categorie || '') : '';
+  new bootstrap.Modal(document.getElementById('modalService')).show();
+}
+
+document.getElementById('form-service').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = document.getElementById('s-id').value;
+  const payload = {
+    nom_service: document.getElementById('s-nom').value,
+    description: document.getElementById('s-description').value,
+    prix: parseFloat(document.getElementById('s-prix').value),
+    categorie: document.getElementById('s-categorie').value,
+    statut: 'actif'
+  };
+  if (id) await api.put(`/services/${id}`, payload); else await api.post('/services', payload);
+  bootstrap.Modal.getInstance(document.getElementById('modalService')).hide();
+  chargerServices();
+});
+
+async function supprimerService(id) {
+  if (!confirm('Désactiver ce service ?')) return;
+  await api.delete(`/services/${id}`);
+  chargerServices();
+}
+
+async function chargerClients() {
+  const clients = await api.get('/admin/clients');
+  document.getElementById('corps-clients').innerHTML = clients.map(c => `
+    <tr><td>${c.prenom} ${c.nom}</td><td>${c.email}</td><td>${c.entreprise || '-'}</td>
+    <td><span class="badge bg-${statutsBadge[c.statut]}">${c.statut}</span></td></tr>`).join('');
+}
+
+async function chargerCommandes() {
+  const commandes = await api.get('/commandes');
+  document.getElementById('corps-commandes').innerHTML = commandes.map(c => `
+    <tr><td>#${c.id_commande}</td><td>${c.prenom} ${c.nom}</td>
+    <td>${new Date(c.date_commande).toLocaleDateString('fr-FR')}</td>
+    <td>${parseFloat(c.montant_total).toFixed(2)} $</td>
+    <td><span class="badge bg-${statutsBadge[c.statut]}">${c.statut}</span></td></tr>`).join('');
+}
+
+async function chargerPaiements() {
+  const paiements = await api.get('/paiements');
+  document.getElementById('corps-paiements').innerHTML = paiements.map(p => `
+    <tr><td>${p.prenom} ${p.nom}</td><td>${parseFloat(p.montant).toFixed(2)} $</td>
+    <td class="text-capitalize">${p.mode_paiement}</td>
+    <td><span class="badge bg-${statutsBadge[p.statut]}">${p.statut}</span></td>
+    <td>${new Date(p.date_paiement).toLocaleDateString('fr-FR')}</td></tr>`).join('');
+}
+
+async function chargerMessages() {
+  const messages = await api.get('/contact');
+  document.getElementById('conteneur-messages').innerHTML = messages.map(m => `
+    <div class="col-md-6">
+      <div class="carte p-3 ${m.lu ? '' : 'border-primary'}">
+        <div class="d-flex justify-content-between">
+          <strong>${m.prenom} ${m.nom}</strong>
+          ${m.lu ? '' : `<button class="btn btn-sm btn-outline-primary" onclick="marquerLu(${m.id_contact})">Marquer lu</button>`}
+        </div>
+        <p class="small texte-secondaire mb-1">${m.email} · ${m.sujet || 'Sans sujet'}</p>
+        <p class="mb-0">${m.message}</p>
+      </div>
+    </div>`).join('') || '<p class="texte-secondaire">Aucun message.</p>';
+}
+
+async function marquerLu(id) {
+  await api.put(`/contact/${id}/lu`);
+  chargerMessages();
+}
+
+async function chargerAvis() {
+  const avis = await api.get('/temoignages/tous');
+  document.getElementById('conteneur-avis').innerHTML = avis.map(a => `
+    <div class="col-md-6">
+      <div class="carte p-3">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <strong>${a.prenom} ${a.nom}</strong>
+            <div class="text-warning small">${'<i class="bi bi-star-fill"></i>'.repeat(a.note)}${'<i class="bi bi-star"></i>'.repeat(5 - a.note)}</div>
+          </div>
+          <span class="badge bg-${a.approuve ? 'success' : 'warning'}">${a.approuve ? 'Publié' : 'En attente'}</span>
+        </div>
+        <p class="mb-2">${a.commentaire}</p>
+        <div class="d-flex gap-2">
+          ${!a.approuve ? `<button class="btn btn-sm btn-outline-success" onclick="approuverAvis(${a.id_temoignage})"><i class="bi bi-check-lg"></i> Approuver</button>` : ''}
+          <button class="btn btn-sm btn-outline-danger" onclick="supprimerAvis(${a.id_temoignage})"><i class="bi bi-trash"></i> Supprimer</button>
+        </div>
+      </div>
+    </div>`).join('') || '<p class="texte-secondaire">Aucun avis pour le moment.</p>';
+}
+
+async function approuverAvis(id) {
+  await api.put(`/temoignages/${id}/approuver`);
+  chargerAvis();
+}
+
+async function supprimerAvis(id) {
+  if (!confirm('Supprimer cet avis ?')) return;
+  await api.delete(`/temoignages/${id}`);
+  chargerAvis();
+}
+
+async function chargerUtilisateurs() {
+  const utilisateurs = await api.get('/admin/utilisateurs');
+  document.getElementById('corps-utilisateurs').innerHTML = utilisateurs.map(u => `
+    <tr>
+      <td>${u.prenom} ${u.nom}</td>
+      <td>${u.email}</td>
+      <td><span class="badge bg-${u.role === 'admin' ? 'primary' : 'secondary'}">${u.role}</span></td>
+      <td>${new Date(u.date_creation).toLocaleDateString('fr-FR')}</td>
+      <td><span class="badge bg-${statutsBadge[u.statut]}">${u.statut}</span></td>
+      <td>
+        <select class="form-select form-select-sm" style="width:auto" onchange="changerStatutUtilisateur(${u.id_utilisateur}, this.value)">
+          <option value="actif" ${u.statut === 'actif' ? 'selected' : ''}>Actif</option>
+          <option value="inactif" ${u.statut === 'inactif' ? 'selected' : ''}>Inactif</option>
+          <option value="suspendu" ${u.statut === 'suspendu' ? 'selected' : ''}>Suspendu</option>
+        </select>
+      </td>
+    </tr>`).join('');
+}
+
+async function changerStatutUtilisateur(id, statut) {
+  await api.put(`/admin/utilisateurs/${id}/statut`, { statut });
+  chargerUtilisateurs();
+}
+
+// ---------- Notifications en temps réel (sondage périodique) ----------
+let dernierNbMessages = null;
+let dernierNbCommandes = null;
+
+function afficherToast(message) {
+  document.getElementById('toast-message').textContent = message;
+  const toastEl = document.getElementById('toast-notification');
+  toastEl.classList.add('text-bg-primary');
+  new bootstrap.Toast(toastEl, { delay: 6000 }).show();
+}
+
+async function verifierNouveautes() {
+  try {
+    const s = await api.get('/admin/statistiques');
+    if (dernierNbMessages !== null && s.messages_non_lus > dernierNbMessages) {
+      afficherToast(`📩 Nouveau message de contact reçu !`);
+      chargerMessages();
+    }
+    if (dernierNbCommandes !== null && s.total_commandes > dernierNbCommandes) {
+      afficherToast(`🛒 Nouvelle commande passée !`);
+      chargerCommandes();
+    }
+    dernierNbMessages = s.messages_non_lus;
+    dernierNbCommandes = s.total_commandes;
+    document.getElementById('stat-messages').textContent = s.messages_non_lus;
+    document.getElementById('stat-commandes').textContent = s.total_commandes;
+  } catch (err) { /* silencieux */ }
+}
+
+setInterval(verifierNouveautes, 20000); // vérifie toutes les 20 secondes
+
+async function chargerMessagerie() {
+  const messages = await api.get('/messages');
+  document.getElementById('conteneur-messagerie').innerHTML = messages.map(m => `
+    <div class="col-md-6">
+      <div class="carte p-3 ${m.lu ? '' : 'border-primary'}">
+        <div class="d-flex justify-content-between">
+          <strong>${m.prenom} ${m.nom}</strong>
+          ${m.lu ? '' : `<button class="btn btn-sm btn-outline-primary" onclick="marquerMessageLu(${m.id_message})">Marquer lu</button>`}
+        </div>
+        <p class="small texte-secondaire mb-1">${m.email} · ${m.sujet}</p>
+        <p class="mb-0">${m.contenu}</p>
+      </div>
+    </div>`).join('') || '<p class="texte-secondaire">Aucun message pour le moment.</p>';
+}
+
+async function marquerMessageLu(id) {
+  await api.put(`/messages/${id}/lu`);
+  chargerMessagerie();
+}
+
+async function chargerTransactions() {
+  const transactions = await api.get('/paiements/transactions');
+  document.getElementById('corps-transactions').innerHTML = transactions.map(t => `
+    <tr>
+      <td>${t.prenom} ${t.nom}</td>
+      <td>#${t.id_commande}</td>
+      <td>${t.prestataire || '-'}</td>
+      <td>${parseFloat(t.montant).toFixed(2)} $</td>
+      <td><span class="badge bg-${statutsBadge[t.statut]}">${t.statut}</span></td>
+      <td>${new Date(t.date_transaction).toLocaleDateString('fr-FR')}</td>
+      <td class="small text-danger">${t.message_erreur || ''}</td>
+    </tr>`).join('') || '<tr><td colspan="7" class="texte-secondaire">Aucune transaction pour le moment.</td></tr>';
+}
+
+chargerStatistiques();
+chargerServices();
+chargerClients();
+chargerUtilisateurs();
+chargerCommandes();
+chargerPaiements();
+chargerTransactions();
+chargerMessages();
+chargerMessagerie();
+chargerAvis();
+verifierNouveautes();
+</script>
+</body>
+</html>

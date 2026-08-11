@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechSolutions - Accueil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="navbar-container"></div>
+
+<!-- Bannière principale -->
+<section class="hero-glow">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 contenu-hero">
+        <span class="etiquette" style="color:#c9b6ff">Entreprise informatique</span>
+        <h1 class="display-4 mb-3">Des solutions numériques qui font avancer votre entreprise</h1>
+        <p class="lead mb-4" style="color:rgba(255,255,255,0.8)">Développement de logiciels, bases de données, sécurité et assistance technique — tout ce dont vous avez besoin sous un même toit.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="/contact" class="btn btn-primaire btn-lg">Nous contacter</a>
+          <a href="/pricing" class="btn btn-outline-clair btn-lg">Voir les prix</a>
+        </div>
+      </div>
+      <div class="col-lg-6 contenu-hero d-none d-lg-block">
+        <div id="illu-hero"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Chiffres clés -->
+<section class="py-5 section-claire">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3">
+        <div class="chiffre-cle">120+</div>
+        <p class="texte-secondaire small mb-0">Projets livrés</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="chiffre-cle">98%</div>
+        <p class="texte-secondaire small mb-0">Clients satisfaits</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="chiffre-cle">24/7</div>
+        <p class="texte-secondaire small mb-0">Support technique</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="chiffre-cle">8+</div>
+        <p class="texte-secondaire small mb-0">Années d'expérience</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Présentation générale -->
+<section class="py-5">
+  <div class="container text-center">
+    <span class="etiquette">Qui sommes-nous</span>
+    <h2 class="mb-3">Votre partenaire technologique de confiance</h2>
+    <p class="texte-secondaire mx-auto" style="max-width:700px">
+      TechSolutions est une entreprise spécialisée dans les services informatiques, dédiée à accompagner
+      les entreprises et particuliers dans leur transformation numérique avec des solutions fiables et innovantes.
+    </p>
+  </div>
+</section>
+
+<!-- Services principaux -->
+<section class="py-5 section-claire">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="etiquette">Nos expertises</span>
+      <h2>Services principaux</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3 col-6">
+        <div class="carte carte-visuelle h-100">
+          <div class="zone-visuelle grad-1" id="visuel-dev"></div>
+          <div class="corps">
+            <h5>Développement</h5>
+            <p class="texte-secondaire small mb-0">Logiciels et programmation sur mesure</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="carte carte-visuelle h-100">
+          <div class="zone-visuelle grad-3" id="visuel-db"></div>
+          <div class="corps">
+            <h5>Bases de données</h5>
+            <p class="texte-secondaire small mb-0">Conception et gestion de BDD</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="carte carte-visuelle h-100">
+          <div class="zone-visuelle grad-2" id="visuel-sec"></div>
+          <div class="corps">
+            <h5>Sécurité informatique</h5>
+            <p class="texte-secondaire small mb-0">Audit et protection de vos systèmes</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="carte carte-visuelle h-100">
+          <div class="zone-visuelle grad-1" id="visuel-cons"></div>
+          <div class="corps">
+            <h5>Consultation</h5>
+            <p class="texte-secondaire small mb-0">Assistance technique et conseil</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Témoignages -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="etiquette">Témoignages</span>
+      <h2>Ce que disent nos clients</h2>
+    </div>
+    <div class="row g-4" id="conteneur-temoignages">
+      <p class="text-center texte-secondaire">Chargement des avis...</p>
+    </div>
+  </div>
+</section>
+
+<!-- Appel à l'action -->
+<section class="container pb-5">
+  <div class="bandeau-cta p-5 text-center">
+    <div style="position:relative; z-index:2">
+      <h3 class="mb-3">Prêt à démarrer votre projet ?</h3>
+      <p class="mb-4" style="color:rgba(255,255,255,0.75)">Parlons de vos besoins et construisons ensemble la solution qu'il vous faut.</p>
+      <a href="/contact" class="btn btn-primaire btn-lg px-5">Contactez-nous</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/illustrations.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/main.js"></script>
+<script>
+injecterCommun('home');
+
+document.getElementById('illu-hero').innerHTML = Illustrations.heroOrdinateur;
+document.getElementById('visuel-dev').innerHTML = Illustrations.mockupDev;
+document.getElementById('visuel-db').innerHTML = Illustrations.mockupIdentite;
+document.getElementById('visuel-sec').innerHTML = Illustrations.securite;
+document.getElementById('visuel-cons').innerHTML = Illustrations.mockupMobile;
+
+async function chargerTemoignages() {
+  try {
+    const temoignages = await api.get('/temoignages', false);
+    const conteneur = document.getElementById('conteneur-temoignages');
+    if (temoignages.length === 0) {
+      conteneur.innerHTML = '<p class="text-center texte-secondaire">Aucun avis pour le moment. Soyez le premier à en laisser un !</p>';
+      return;
+    }
+    conteneur.innerHTML = temoignages.map(t => {
+      const pleines = '<i class="bi bi-star-fill"></i>'.repeat(t.note);
+      const vides = '<i class="bi bi-star"></i>'.repeat(5 - t.note);
+      return `
+      <div class="col-md-4">
+        <div class="avis-carte p-4 h-100">
+          <div class="mb-2" style="color:var(--violet)">${pleines}${vides}</div>
+          <p class="texte-secondaire">"${t.commentaire}"</p>
+          <strong>${t.prenom} ${t.nom.charAt(0)}.</strong>
+        </div>
+      </div>`;
+    }).join('');
+  } catch (err) {
+    document.getElementById('conteneur-temoignages').innerHTML = '';
+  }
+}
+chargerTemoignages();
+</script>
+</body>
+</html>

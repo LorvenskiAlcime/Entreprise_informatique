@@ -1,0 +1,107 @@
+erDiagram
+    UTILISATEUR ||--o| CLIENT : "est"
+    UTILISATEUR ||--o| ADMINISTRATEUR : "est"
+    CLIENT ||--o{ COMMANDE : "passe"
+    COMMANDE ||--o{ DETAIL_COMMANDE : "contient"
+    SERVICE ||--o{ DETAIL_COMMANDE : "figure dans"
+    COMMANDE ||--o| PAIEMENT : "génère"
+    PAIEMENT ||--o{ TRANSACTION_PAIEMENT : "détaille"
+    CLIENT ||--o{ TEMOIGNAGE : "laisse"
+    CLIENT ||--o{ MESSAGE : "envoie"
+
+    UTILISATEUR {
+        int id_utilisateur PK
+        string nom
+        string prenom
+        string email
+        string mot_de_passe
+        string telephone
+        string adresse
+        enum role
+        datetime date_creation
+        enum statut
+    }
+    CLIENT {
+        int id_client PK
+        int id_utilisateur FK
+        string entreprise
+        string ville
+        string pays
+    }
+    ADMINISTRATEUR {
+        int id_admin PK
+        int id_utilisateur FK
+        string fonction
+    }
+    SERVICE {
+        int id_service PK
+        string nom_service
+        text description
+        decimal prix
+        string categorie
+        string image
+        enum statut
+    }
+    COMMANDE {
+        int id_commande PK
+        int id_client FK
+        datetime date_commande
+        decimal montant_total
+        enum statut
+    }
+    DETAIL_COMMANDE {
+        int id_detail PK
+        int id_commande FK
+        int id_service FK
+        int quantite
+        decimal prix
+    }
+    PAIEMENT {
+        int id_paiement PK
+        int id_commande FK
+        decimal montant
+        string devise
+        enum mode_paiement
+        string transaction_id
+        datetime date_paiement
+        enum statut
+    }
+    CONTACT {
+        int id_contact PK
+        string nom
+        string prenom
+        string email
+        string telephone
+        string sujet
+        text message
+        datetime date_message
+        boolean lu
+    }
+    TEMOIGNAGE {
+        int id_temoignage PK
+        int id_client FK
+        text commentaire
+        tinyint note
+        datetime date
+        boolean approuve
+    }
+    MESSAGE {
+        int id_message PK
+        int id_client FK
+        string sujet
+        text contenu
+        datetime date_message
+        boolean lu
+    }
+    TRANSACTION_PAIEMENT {
+        int id_transaction PK
+        int id_paiement FK
+        string stripe_session
+        string stripe_paiement_intent
+        string prestataire
+        decimal montant
+        datetime date_transaction
+        enum statut
+        text message_erreur
+        text donnees_brutes
+    }

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechSolutions - Mon espace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="navbar-container"></div>
+
+<section class="hero-glow py-4">
+  <div class="container contenu-hero">
+    <span class="etiquette" style="color:#c9b6ff">Espace client</span>
+    <h1 class="display-6 mb-0">Mon espace</h1>
+  </div>
+</section>
+
+<section class="py-5" style="padding-top:6.5rem">
+  <div class="container">
+
+    <ul class="nav nav-tabs mb-4">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#onglet-profil">Mon profil</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#onglet-commandes">Mes services achetés</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#onglet-paiements">Historique des paiements</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#onglet-avis">Laisser un avis</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#onglet-messagerie">Contacter l'administration</button></li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- Profil -->
+      <div class="tab-pane fade show active" id="onglet-profil">
+        <div class="carte p-4" style="max-width:600px">
+          <form id="form-profil">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nom</label>
+                <input type="text" class="form-control" id="p-nom">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Prénom</label>
+                <input type="text" class="form-control" id="p-prenom">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="p-email" disabled>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Téléphone</label>
+                <input type="tel" class="form-control" id="p-telephone">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Adresse</label>
+                <input type="text" class="form-control" id="p-adresse">
+              </div>
+            </div>
+            <div id="alerte-profil" class="alert d-none mt-3"></div>
+            <button type="submit" class="btn btn-primaire mt-4">Enregistrer les modifications</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Commandes -->
+      <div class="tab-pane fade" id="onglet-commandes">
+        <div id="conteneur-commandes" class="row g-3"></div>
+      </div>
+
+      <!-- Paiements -->
+      <div class="tab-pane fade" id="onglet-paiements">
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead><tr><th>Date</th><th>Montant</th><th>Mode</th><th>Statut</th></tr></thead>
+            <tbody id="corps-tableau-paiements"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Avis -->
+      <div class="tab-pane fade" id="onglet-avis">
+        <div class="carte p-4" style="max-width:600px">
+          <form id="form-avis">
+            <div class="mb-3">
+              <label class="form-label">Votre note</label>
+              <select class="form-select" id="a-note" required>
+                <option value="5">5 étoiles - Excellent</option>
+                <option value="4">4 étoiles - Très bien</option>
+                <option value="3">3 étoiles - Bien</option>
+                <option value="2">2 étoiles - Moyen</option>
+                <option value="1">1 étoile - Insatisfait</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Votre commentaire</label>
+              <textarea class="form-control" id="a-commentaire" rows="4" required placeholder="Partagez votre expérience avec TechSolutions..."></textarea>
+            </div>
+            <div id="alerte-avis" class="alert d-none"></div>
+            <button type="submit" class="btn btn-primaire">Envoyer mon avis</button>
+          </form>
+        </div>
+      </div>
+      <!-- Messagerie interne -->
+      <div class="tab-pane fade" id="onglet-messagerie">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="carte p-4">
+              <h5 class="mb-3">Nouveau message</h5>
+              <form id="form-message">
+                <div class="mb-3">
+                  <label class="form-label">Sujet</label>
+                  <input type="text" class="form-control" id="m-sujet" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Message</label>
+                  <textarea class="form-control" id="m-contenu" rows="4" required></textarea>
+                </div>
+                <div id="alerte-message" class="alert d-none"></div>
+                <button type="submit" class="btn btn-primaire">Envoyer</button>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <h5 class="mb-3">Mes messages envoyés</h5>
+            <div id="conteneur-mes-messages" class="d-flex flex-column gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/main.js"></script>
+<script>
+injecterCommun();
+if (!estConnecte()) window.location.href = '/signin';
+
+async function chargerProfil() {
+  const u = await api.get('/auth/moi');
+  document.getElementById('p-nom').value = u.nom;
+  document.getElementById('p-prenom').value = u.prenom;
+  document.getElementById('p-email').value = u.email;
+  document.getElementById('p-telephone').value = u.telephone || '';
+  document.getElementById('p-adresse').value = u.adresse || '';
+}
+
+document.getElementById('form-profil').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const alerte = document.getElementById('alerte-profil');
+  try {
+    await api.put('/auth/moi', {
+      nom: document.getElementById('p-nom').value,
+      prenom: document.getElementById('p-prenom').value,
+      telephone: document.getElementById('p-telephone').value,
+      adresse: document.getElementById('p-adresse').value
+    });
+    alerte.className = 'alert alert-success mt-3';
+    alerte.textContent = 'Profil mis à jour avec succès.';
+    alerte.classList.remove('d-none');
+  } catch (err) {
+    alerte.className = 'alert alert-danger mt-3';
+    alerte.textContent = err.message;
+    alerte.classList.remove('d-none');
+  }
+});
+
+const statutsBadge = { en_attente: 'warning', payee: 'success', annulee: 'danger', reussi: 'success', echoue: 'danger' };
+
+async function chargerCommandes() {
+  const commandes = await api.get('/commandes/mes-commandes');
+  document.getElementById('conteneur-commandes').innerHTML = commandes.map(c => `
+    <div class="col-md-6">
+      <div class="carte p-3">
+        <div class="d-flex justify-content-between">
+          <strong>Commande #${c.id_commande}</strong>
+          <span class="badge bg-${statutsBadge[c.statut] || 'secondary'}">${c.statut}</span>
+        </div>
+        <p class="texte-secondaire small mb-1">${new Date(c.date_commande).toLocaleDateString('fr-FR')}</p>
+        <ul class="small texte-secondaire mb-2">
+          ${c.details.map(d => `<li>${d.nom_service} × ${d.quantite}</li>`).join('')}
+        </ul>
+        <div class="d-flex justify-content-between align-items-center">
+          <strong>${parseFloat(c.montant_total).toFixed(2)} $</strong>
+          ${c.statut === 'payee' ? `<button class="btn btn-sm btn-outline-primary" onclick="telechargerFacture(${c.id_commande})"><i class="bi bi-file-earmark-pdf"></i> Facture</button>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('') || '<p class="texte-secondaire">Aucune commande pour le moment.</p>';
+}
+
+async function chargerPaiements() {
+  const paiements = await api.get('/paiements/mes-paiements');
+  document.getElementById('corps-tableau-paiements').innerHTML = paiements.map(p => `
+    <tr>
+      <td>${new Date(p.date_paiement).toLocaleDateString('fr-FR')}</td>
+      <td>${parseFloat(p.montant).toFixed(2)} $</td>
+      <td class="text-capitalize">${p.mode_paiement}</td>
+      <td><span class="badge bg-${statutsBadge[p.statut] || 'secondary'}">${p.statut}</span></td>
+    </tr>
+  `).join('') || '<tr><td colspan="4" class="texte-secondaire">Aucun paiement pour le moment.</td></tr>';
+}
+
+document.getElementById('form-avis').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const alerte = document.getElementById('alerte-avis');
+  try {
+    const res = await api.post('/temoignages', {
+      note: parseInt(document.getElementById('a-note').value),
+      commentaire: document.getElementById('a-commentaire').value
+    });
+    alerte.className = 'alert alert-success';
+    alerte.textContent = res.message;
+    alerte.classList.remove('d-none');
+    document.getElementById('form-avis').reset();
+  } catch (err) {
+    alerte.className = 'alert alert-danger';
+    alerte.textContent = err.message;
+    alerte.classList.remove('d-none');
+  }
+});
+
+function telechargerFacture(id_commande) {
+  const token = obtenirToken();
+  fetch(`/api/commandes/${id_commande}/facture`, { headers: { Authorization: `Bearer ${token}` } })
+    .then(res => res.blob())
+    .then(blob => {
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `facture-${id_commande}.pdf`;
+      a.click();
+    });
+}
+
+document.getElementById('form-message').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const alerte = document.getElementById('alerte-message');
+  try {
+    const res = await api.post('/messages', {
+      sujet: document.getElementById('m-sujet').value,
+      contenu: document.getElementById('m-contenu').value
+    });
+    alerte.className = 'alert alert-success';
+    alerte.textContent = res.message;
+    alerte.classList.remove('d-none');
+    document.getElementById('form-message').reset();
+    chargerMesMessages();
+  } catch (err) {
+    alerte.className = 'alert alert-danger';
+    alerte.textContent = err.message;
+    alerte.classList.remove('d-none');
+  }
+});
+
+async function chargerMesMessages() {
+  const messages = await api.get('/messages/mes-messages');
+  document.getElementById('conteneur-mes-messages').innerHTML = messages.map(m => `
+    <div class="carte p-3">
+      <div class="d-flex justify-content-between">
+        <strong>${m.sujet}</strong>
+        <span class="badge bg-${m.lu ? 'success' : 'warning'}">${m.lu ? 'Lu par l\'admin' : 'En attente'}</span>
+      </div>
+      <p class="texte-secondaire small mb-1">${new Date(m.date_message).toLocaleDateString('fr-FR')}</p>
+      <p class="mb-0">${m.contenu}</p>
+    </div>`).join('') || '<p class="texte-secondaire">Aucun message envoyé pour le moment.</p>';
+}
+
+chargerProfil();
+chargerCommandes();
+chargerPaiements();
+chargerMesMessages();
+</script>
+</body>
+</html>
