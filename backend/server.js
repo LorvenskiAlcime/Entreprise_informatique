@@ -4,6 +4,7 @@ const path = require('path');
 require('dotenv').config();
 
 const { testConnection } = require('./config/db');
+const autoMigrate = require('./utils/autoMigrate');
 
 const app = express();
 
@@ -69,4 +70,5 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, async () => {
   console.log(`Serveur démarré sur http://localhost:${PORT}`);
   await testConnection();
+  await autoMigrate();
 });
