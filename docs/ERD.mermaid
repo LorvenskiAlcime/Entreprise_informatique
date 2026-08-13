@@ -18,7 +18,7 @@ erDiagram
         string telephone
         string adresse
         enum role
-        datetime date_creation
+        timestamp date_creation
         enum statut
     }
     CLIENT {
@@ -45,7 +45,7 @@ erDiagram
     COMMANDE {
         int id_commande PK
         int id_client FK
-        datetime date_commande
+        timestamp date_commande
         decimal montant_total
         enum statut
     }
@@ -63,7 +63,7 @@ erDiagram
         string devise
         enum mode_paiement
         string transaction_id
-        datetime date_paiement
+        timestamp date_paiement
         enum statut
     }
     CONTACT {
@@ -74,15 +74,15 @@ erDiagram
         string telephone
         string sujet
         text message
-        datetime date_message
+        timestamp date_message
         boolean lu
     }
     TEMOIGNAGE {
         int id_temoignage PK
         int id_client FK
         text commentaire
-        tinyint note
-        datetime date
+        smallint note
+        timestamp date
         boolean approuve
     }
     MESSAGE {
@@ -90,7 +90,7 @@ erDiagram
         int id_client FK
         string sujet
         text contenu
-        datetime date_message
+        timestamp date_message
         boolean lu
     }
     TRANSACTION_PAIEMENT {
@@ -100,7 +100,7 @@ erDiagram
         string stripe_paiement_intent
         string prestataire
         decimal montant
-        datetime date_transaction
+        timestamp date_transaction
         enum statut
         text message_erreur
         text donnees_brutes

@@ -54,7 +54,7 @@ Les clés primaires sont soulignées (**gras**), les clés étrangères sont sui
 - `Utilisateur.role` ∈ {client, admin}
 - `Service.prix` > 0
 - `Commande.statut` ∈ {en_attente, payee, annulee}
-- `Paiement.mode_paiement` ∈ {stripe, paypal}
+- `Paiement.mode_paiement` ∈ {stripe}
 - `Paiement.statut` ∈ {en_attente, reussi, echoue, rembourse}
 - `Transaction_Paiement.statut` ∈ {en_attente, reussi, echoue, rembourse}
 - `Temoignage.note` ∈ [1, 5]

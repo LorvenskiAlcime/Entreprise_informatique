@@ -1,0 +1,35 @@
+# Configuration de déploiement Render (Infrastructure as Code)
+# Le backend Express sert aussi le frontend (EJS) : un seul service web à déployer.
+# La base de données PostgreSQL est hébergée séparément sur Neon (variable DATABASE_URL).
+services:
+  - type: web
+    name: entreprise-informatique
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Secrets à renseigner dans le dashboard Render (Environment) :
+      - key: DATABASE_URL          # chaîne de connexion Neon (sslmode=require)
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true         # généré automatiquement par Render
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
