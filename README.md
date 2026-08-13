@@ -2,11 +2,12 @@
 
 Projet final — Université d'État d'Haïti, Campus Henry Christophe de Limonade, Faculté des Sciences et de Génie.
 
-## Description
-Application web complète permettant à une entreprise informatique de présenter ses services, gérer ses clients,
-recevoir des messages de contact, et encaisser des paiements en ligne via **Stripe**.
+## Présentation
+Ce projet est une application web développée par notre équipe pour une entreprise de services informatiques.
+Elle permet de présenter les services offerts, de gérer les clients et leurs commandes, de recevoir les messages
+du formulaire de contact et de payer les services en ligne avec Stripe.
 
-🌍 **Démo en ligne** : https://entreprise-informatique.onrender.com
+Démo en ligne : https://entreprise-informatique.onrender.com
 
 ## Stack technique
 | Catégorie | Technologie |
@@ -36,7 +37,7 @@ entreprise-informatique/
 │   ├── css/style.css
 │   ├── js/ (api.js, main.js, illustrations.js)
 │   └── views/ (index, about, pricing, contact, signin, pay-now, client-dashboard, admin-dashboard).ejs
-├── database/schema.sql       # Script de création complet de la base (PostgreSQL)
+├── database/schema.sql       # Script SQL de création de la base (PostgreSQL)
 ├── docs/ (ERD.mermaid, modele_relationnel.md, dictionnaire_donnees.md, UML.md)
 ├── render.yaml               # Configuration de déploiement Render
 └── README.md
