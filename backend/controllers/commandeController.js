@@ -4,6 +4,14 @@ const Service = require('../models/Service');
 const Paiement = require('../models/Paiement');
 const { genererFacturePDF } = require('../utils/facture');
 
+// Vérifie que l'utilisateur connecté a le droit d'accéder à une commande :
+// soit c'est un administrateur, soit c'est le client propriétaire de la commande.
+async function peutAccederCommande(req, commande) {
+  if (req.utilisateur.role === 'admin') return true;
+  const client = await Client.trouverParUtilisateur(req.utilisateur.id_utilisateur);
+  return client && client.id_client === commande.id_client;
+}
+
 // POST /api/commandes (client authentifié) - créer une commande à partir de services sélectionnés
 exports.creerCommande = async (req, res) => {
   try {
@@ -61,6 +69,9 @@ exports.trouverParId = async (req, res) => {
   try {
     const commande = await Commande.trouverParId(req.params.id);
     if (!commande) return res.status(404).json({ message: 'Commande introuvable.' });
+    if (!(await peutAccederCommande(req, commande))) {
+      return res.status(403).json({ message: 'Accès refusé : cette commande ne vous appartient pas.' });
+    }
     commande.details = await Commande.detailsCommande(commande.id_commande);
     res.json(commande);
   } catch (err) {
@@ -74,6 +85,9 @@ exports.telechargerFacture = async (req, res) => {
   try {
     const commande = await Commande.trouverParId(req.params.id);
     if (!commande) return res.status(404).json({ message: 'Commande introuvable.' });
+    if (!(await peutAccederCommande(req, commande))) {
+      return res.status(403).json({ message: 'Accès refusé : cette facture ne vous appartient pas.' });
+    }
 
     const infosClient = await Commande.infosClientCommande(req.params.id);
     const details = await Commande.detailsCommande(req.params.id);
