@@ -1,0 +1,51 @@
+flowchart LR
+    %% Acteurs
+    Visiteur([Visiteur])
+    Client([Client])
+    Admin([Administrateur])
+
+    subgraph SYS[Système - Site Web Entreprise Informatique]
+        direction TB
+        UC1[Consulter les services]
+        UC2[Envoyer un message de contact]
+        UC3[S'inscrire]
+        UC4[Se connecter / Se déconnecter]
+        UC5[Réinitialiser le mot de passe]
+        UC6[Passer une commande]
+        UC7[Payer en ligne via Stripe]
+        UC8[Consulter les services achetés]
+        UC9[Consulter l'historique des paiements]
+        UC10[Télécharger une facture PDF]
+        UC11[Modifier son profil]
+        UC12[Laisser un témoignage]
+        UC13[Gérer les services]
+        UC14[Gérer les clients et utilisateurs]
+        UC15[Consulter les paiements]
+        UC16[Consulter les messages]
+        UC17[Approuver les témoignages]
+        UC18[Voir le tableau de bord et les statistiques]
+    end
+
+    %% Un client est aussi un visiteur
+    Visiteur -. hérite .-> Client
+
+    Visiteur --> UC1
+    Visiteur --> UC2
+    Visiteur --> UC3
+    Visiteur --> UC4
+    Visiteur --> UC5
+
+    Client --> UC6
+    Client --> UC7
+    Client --> UC8
+    Client --> UC9
+    Client --> UC10
+    Client --> UC11
+    Client --> UC12
+
+    Admin --> UC13
+    Admin --> UC14
+    Admin --> UC15
+    Admin --> UC16
+    Admin --> UC17
+    Admin --> UC18

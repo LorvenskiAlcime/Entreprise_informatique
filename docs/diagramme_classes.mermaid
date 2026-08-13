@@ -1,0 +1,124 @@
+classDiagram
+    class Utilisateur {
+        +int id_utilisateur
+        +string nom
+        +string prenom
+        +string email
+        +string mot_de_passe
+        +string telephone
+        +string adresse
+        +string role
+        +datetime date_creation
+        +string statut
+        +inscription()
+        +connexion()
+        +modifierProfil()
+        +reinitialiserMotDePasse()
+    }
+
+    class Client {
+        +int id_client
+        +string entreprise
+        +string ville
+        +string pays
+        +passerCommande()
+        +consulterServicesAchetes()
+        +consulterHistoriquePaiements()
+        +envoyerMessage()
+        +laisserTemoignage()
+    }
+
+    class Administrateur {
+        +int id_admin
+        +string fonction
+        +gererServices()
+        +gererClients()
+        +gererUtilisateurs()
+        +consulterPaiements()
+        +consulterMessages()
+        +approuverTemoignage()
+        +voirStatistiques()
+    }
+
+    class Service {
+        +int id_service
+        +string nom_service
+        +string description
+        +decimal prix
+        +string categorie
+        +string image
+        +string statut
+    }
+
+    class Commande {
+        +int id_commande
+        +datetime date_commande
+        +decimal montant_total
+        +string statut
+        +calculerTotal()
+        +genererFacturePDF()
+    }
+
+    class DetailCommande {
+        +int id_detail
+        +int quantite
+        +decimal prix
+    }
+
+    class Paiement {
+        +int id_paiement
+        +decimal montant
+        +string devise
+        +string mode_paiement
+        +string transaction_id
+        +datetime date_paiement
+        +string statut
+        +confirmer()
+    }
+
+    class TransactionPaiement {
+        +int id_transaction
+        +string stripe_paiement_intent
+        +string prestataire
+        +decimal montant
+        +string statut
+        +text message_erreur
+    }
+
+    class Contact {
+        +int id_contact
+        +string nom
+        +string prenom
+        +string email
+        +string telephone
+        +string sujet
+        +text message
+        +datetime date_message
+        +boolean lu
+    }
+
+    class Message {
+        +int id_message
+        +string sujet
+        +text contenu
+        +datetime date_message
+        +boolean lu
+    }
+
+    class Temoignage {
+        +int id_temoignage
+        +text commentaire
+        +int note
+        +datetime date
+        +boolean approuve
+    }
+
+    Utilisateur <|-- Client : spécialisation
+    Utilisateur <|-- Administrateur : spécialisation
+    Client "1" --> "0..*" Commande : passe
+    Commande "1" *-- "1..*" DetailCommande : contient
+    Service "1" --> "0..*" DetailCommande : figure dans
+    Commande "1" --> "0..1" Paiement : génère
+    Paiement "1" *-- "0..*" TransactionPaiement : détaille
+    Client "1" --> "0..*" Message : envoie
+    Client "1" --> "0..*" Temoignage : laisse
