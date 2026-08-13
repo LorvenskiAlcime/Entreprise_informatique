@@ -42,19 +42,19 @@ exports.changerStatutUtilisateur = async (req, res) => {
 exports.statistiques = async (req, res) => {
   try {
     const { pool } = require('../config/db');
-    const { rows: [{ total_clients }] } = await pool.query('SELECT COUNT(*) AS total_clients FROM Client');
-    const { rows: [{ total_commandes }] } = await pool.query('SELECT COUNT(*) AS total_commandes FROM Commande');
+    const { rows: [{ total_clients }] } = await pool.query('SELECT COUNT(*)::int AS total_clients FROM Client');
+    const { rows: [{ total_commandes }] } = await pool.query('SELECT COUNT(*)::int AS total_commandes FROM Commande');
     const { rows: [{ total_revenus }] } = await pool.query(
-      "SELECT COALESCE(SUM(montant),0) AS total_revenus FROM Paiement WHERE statut = 'reussi'"
+      "SELECT COALESCE(SUM(montant),0)::float AS total_revenus FROM Paiement WHERE statut = 'reussi'"
     );
-    const { rows: [{ messages_non_lus }] } = await pool.query('SELECT COUNT(*) AS messages_non_lus FROM Contact WHERE lu = FALSE');
+    const { rows: [{ messages_non_lus }] } = await pool.query('SELECT COUNT(*)::int AS messages_non_lus FROM Contact WHERE lu = FALSE');
     const { rows: revenusParMois } = await pool.query(`
-      SELECT TO_CHAR(date_paiement, 'YYYY-MM') AS mois, SUM(montant) AS total
+      SELECT TO_CHAR(date_paiement, 'YYYY-MM') AS mois, SUM(montant)::float AS total
       FROM Paiement WHERE statut = 'reussi'
       GROUP BY mois ORDER BY mois ASC LIMIT 12
     `);
     const { rows: servicesPopulaires } = await pool.query(`
-      SELECT s.nom_service, COUNT(*) AS nb_commandes
+      SELECT s.nom_service, COUNT(*)::int AS nb_commandes
       FROM Detail_Commande dc JOIN Service s ON dc.id_service = s.id_service
       GROUP BY s.nom_service ORDER BY nb_commandes DESC LIMIT 5
     `);
